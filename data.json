@@ -1,0 +1,48 @@
+
+{
+    "shonen": [
+        "Dragon Ball", "Naruto", "One Piece", "Kimetsu No Yaiba", "Jujutsu Kaisen",
+        "Solo Leveling", "Attack on Titan", "Sakamoto Days", "Mob Psycho 100",
+        "Mashle", "Tokyo Revengers", "Fairy Tail",
+        "Black Clover", "Bleach", "Hunter X Hunter", "Wind Breaker",
+        "The Seven Deadly Sins", "Wistoria: Wands and Sword",
+        "Tokyo Ghoul", "DandaDan", "Ninja Kamui", "Undead Unluck"
+    ],
+    "romance": [
+        "Kaguya-Sama Love Is War", "The Quintessential Quintuplets", "Your Lie in April",
+        "Boku no Kokoro no Yabai Yatsu", "Blue Box", "Horimiya", "Horimyia The Missing Piece",
+        "Clannad", "Clannad After Story", "Tonikaku Kawaii",  "Oregairu",
+        "My Happy Marriage", "Spy X Family", "Nisekoi",
+        "A Sign Of Affection", "Toradora", "Makeine to Many Losing Heroines",
+        "Amagami-san chi no Enmusubi", "Wotaku ni Koi Wa Muzukashi", "Higehiro",
+        "Mission Yozakura Familly", "Masamune-kun no Revenge", "The Really Dai,Dai,Dai,Dai,Daisuki 100 Kanojo",
+        "Kubo-san Won't Let me Be Invisible", "Loving Yamada-kun At Lvl 999", "Our Dating",
+        "The Angel door Spoil Me Rotten", "My Tiny Senpai From Work", "The Girl I like Forgot Her Glasses",
+        "Roshidere", "Megami No Cafe Terrace", "Renai Flops", "Days With My Step Sister",
+        "Raise wa Tanin ga li", "Pseudo Harem", "Golden Time", "Medaka is imprevious in my charm",
+        "Kanojo mo Kanojo", "Toradora", "Unamed Memory", "The Dreaming Man Boy IS Realist",
+        "Kekkon surutte, Honto desu ka? (365 Days to The Wedding )", "Rascal Does Not Dream of Bunny Girl Senpai"
+        
+    ],
+    "isekai": [
+        "Sousou no Frieren", "KonoSuba", "Re:Zero", "Mushoku Tensei", "The Eminence in Shadow",
+        "Magic Maker", "In Another World With My Smartphone",
+        "The Wrong Way to Use Healing Magic", "Delicious in Dungeon", "Gunshing Over Magical Girls",
+        "Let this grieving soul retire", "Cautious Hero", "Vermeil in Gold", "The Hidden Dungeon"
+    ],
+    "detective": [
+        "The Apothecary Diaries", "Ron Kamonohashi's Forbidden Deductions", "Dr. Stone",
+        "Classroom of the Elite", "Oshi no Ko"
+    ],
+    "music": [
+        "Bocchi The Rock", "Ao no Orchestra", "Jellyfish Can't Swim in the Night", "Your Lie in April"
+    ],
+    "sports": [
+        "Blue Lock", "Medalist", "Kuroko no Basket", "Haikyuu!!"
+    ],
+    "slice-life": [
+        "Skip and Loafer", "Kimi ni Todoke", "Orange", "Lycoris Recoil", 
+        "Takagi-san","Studio Apartment, Good Lighting, Angel Included"
+    ],
+    "watchlater": []
+}

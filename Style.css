@@ -1,0 +1,2550 @@
+/* Style CSS pour la liste d'anime */
+
+/* ==========================================================================
+   1. VARIABLES CSS ET STYLES DE BASE
+   ========================================================================== */
+
+:root {
+    --primary-color: #ff5e5e;
+    --secondary-color: #4a6fa5;
+    --tertiary-color: #5ab55a;
+    --watchlater-color: #e9b44c;
+    --isekai-color: #9b59b6;
+    --detective-color: #34495e;
+    --music-color: #e74c3c;
+    --sports-color: #27ae60;
+    --slice-life-color: #f39c12;
+    --background-color: #1a1a2e;
+    --text-color: #f0f0f0;
+    --card-bg: #2a2a40;
+    --hover-color: #ff8c00;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s ease;
+}
+
+/* ==========================================================================
+   2. EN-TÃƒÅ TE (HEADER)
+   ========================================================================== */
+
+header {
+    background: linear-gradient(135deg, #222235, #151525);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ==========================================================================
+   2.1. BOUTON GENRES PERSONNALISÃ‰S
+   ========================================================================== */
+
+.custom-genres-trigger {
+    text-align: center;
+    padding: 15px 20px;
+    background: rgba(255, 94, 94, 0.1);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.custom-genres-btn {
+    background: linear-gradient(135deg, var(--primary-color), #ff3d3d);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 94, 94, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.custom-genres-btn:hover {
+    background: linear-gradient(135deg, #ff3d3d, #e63946);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 94, 94, 0.4);
+}
+
+.custom-genres-btn:active {
+    transform: translateY(0);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    flex-grow: 1;
+    text-align: center;
+}
+
+.header-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.asset-icon {
+    width: 100px;
+    position: relative;
+    top: 20px;
+}
+
+/* ==========================================================================
+   3. NAVIGATION
+   ========================================================================== */
+
+.navigation-menu {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navigation li {
+    margin: 5px 10px;
+}
+
+.navigation a,
+.nav-button {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    display: block;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.navigation a:hover,
+.nav-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+.main-nav-btn {
+    background-color: var(--background-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin: 0 5px;
+}
+
+.main-nav-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+.navigation-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    display: inline-block;
+    margin: 0 5px;
+}
+
+.navigation-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. BARRE DE RECHERCHE
+   ========================================================================== */
+
+.search-container {
+    display: flex;
+}
+
+#searchAnime {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 25px 0 0 25px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    font-size: 1rem;
+    outline: none;
+    transition: background-color 0.3s;
+}
+
+#searchAnime:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+#searchBtn {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 25px 25px 0;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#searchBtn:hover {
+    background-color: var(--hover-color);
+}
+.theme-switcher button {
+    background: none; 
+    border: 1px solid var(--text-color); 
+    color: var(--text-color); 
+    padding: 8px 12px; 
+    border-radius: 20px; 
+    cursor: pointer; 
+    transition: all 0.3s ease;
+}
+.theme-switcher button:hover {
+    background-color: var(--text-color);
+    color: var(--background-color);
+}
+
+/* ==========================================================================
+   5. CONTENU PRINCIPAL (MAIN)
+   ========================================================================== */
+
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   6. SECTIONS D'ANIME
+   ========================================================================== */
+
+.anime-section {
+    margin-bottom: 40px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.anime-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.anime-section h2 {
+    margin-top: 0;
+    position: relative;
+    padding-bottom: 10px;
+    color: var(--text-color);
+    font-size: 1.8rem;
+}
+
+.anime-section h2 i {
+    margin-right: 10px;
+}
+
+.anime-section h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+#shonen h2::after { background-color: var(--primary-color); }
+#romance h2::after { background-color: var(--secondary-color); }
+#isekai h2::after { background-color: var(--isekai-color); }
+#detective h2::after { background-color: var(--detective-color); }
+#music h2::after { background-color: var(--music-color); }
+#sports h2::after { background-color: var(--sports-color); }
+#slice-life h2::after { background-color: var(--slice-life-color); }
+#watchlater h2::after { background-color: var(--watchlater-color); }
+
+.genre-description {
+    font-style: italic;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   7. LISTE D'ANIMES
+   ========================================================================== */
+
+.anime-list ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 0;
+    list-style-type: none;
+}
+
+.anime-list li {
+    padding: 10px 15px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 3px solid transparent;
+}
+
+.anime-list li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.anime-name {
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.anime-name:hover {
+    color: var(--hover-color);
+}
+
+.delete-btn,
+.delete-genre-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: rgba(220, 53, 69, 0.8);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 12px;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.anime-list li:hover .delete-btn,
+.anime-list li:hover .delete-genre-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover,
+.delete-genre-btn:hover {
+    background: rgba(220, 53, 69, 1);
+    transform: scale(1.1);
+}
+
+.empty-list {
+    color: #888;
+    font-style: italic;
+    text-align: center;
+    grid-column: 1 / -1;
+    background-color: transparent !important;
+}
+
+/* ==========================================================================
+   8. FORMULAIRES
+   ========================================================================== */
+
+.add-anime-form {
+    display: flex;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+.add-anime-form input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-color);
+    font-size: 1rem;
+    outline: none;
+    transition: background-color 0.3s;
+}
+
+.add-anime-form input[type="text"]:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.add-anime-form button {
+    background-color: var(--watchlater-color);
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    color: #1a1a2e;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.add-anime-form button:hover {
+    background-color: #f7c25c;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   9. ANIMATIONS
+   ========================================================================== */
+
+.removing {
+    animation: slideOutRight 0.4s ease-in-out forwards;
+}
+
+@keyframes slideOutRight {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+.anime-list li {
+    animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.anime-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navigation-menu {
+    transition: left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.navigation a,
+.main-nav-btn {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.external-anime-card {
+    animation: scaleIn 0.4s ease-out;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes scaleIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal {
+    transition: opacity 0.3s ease;
+}
+
+.modal-content {
+    animation: modalSlideIn 0.4s ease-out;
+}
+
+@keyframes modalSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+button,
+.navigation a,
+.main-nav-btn {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+input[type="text"], select {
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+#backToTopBtn {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    animation: bounceIn 0.5s ease-out;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==========================================================================
+   10. ACCESSIBILITÃƒâ€°
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .navigation-menu {
+        transition: none;
+    }
+}
+
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+*:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--primary-color);
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* ==========================================================================
+   11. PIED DE PAGE (FOOTER)
+   ========================================================================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.2);
+    margin-top: 40px;
+    color: #aaa;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .anime-list ul {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+    }
+    header {
+        padding: 15px;
+    }
+    .header-controls {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+        position: relative;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+        order: 2;
+        width: 100%;
+        margin: 15px 0 10px 0;
+        text-align: center;
+    }
+
+    .asset-icon {
+        width: 60px;
+        top: 10px;
+    }
+
+    .nav-toggle-label {
+        display: block; /* Correction ici */
+        order: 1;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 110;
+    }
+
+    .header-controls {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .search-container {
+        flex: 1;
+        min-width: 200px;
+        max-width: 300px;
+    }
+
+    #searchAnime {
+        border-radius: 25px;
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    #searchBtn {
+        display: none;
+    }
+
+    .language-selector {
+        padding: 0 8px;
+    }
+
+    .language-selector select {
+        font-size: 0.8rem;
+        padding: 6px 4px;
+    }
+
+    .theme-switcher button {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+
+    .navigation-menu {
+        order: 4;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        background: linear-gradient(180deg, var(--card-bg), rgba(26, 26, 46, 0.98));
+        backdrop-filter: blur(10px);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+        border-radius: 0;
+        margin: 0;
+        transition: left 0.3s ease;
+        z-index: 100;
+        overflow-y: auto;
+    }
+
+    .nav-toggle:checked ~ .navigation-menu {
+        left: 0;
+    }
+
+    .navigation {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 80px 20px 20px 20px;
+        gap: 8px;
+    }
+
+    .navigation li,
+    .nav-button {
+        margin: 0;
+        width: 100%;
+    }
+
+    .navigation a,
+    .main-nav-btn,
+    .nav-button {
+        padding: 15px 20px;
+        width: 100%;
+        text-align: left;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+        border: none;
+        color: var(--text-color);
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    .navigation a:hover,
+    .main-nav-btn:hover,
+    .nav-button:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(5px);
+    }
+
+    .anime-list ul {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 10px;
+    }
+
+    .anime-section {
+        padding: 20px 15px;
+        margin-bottom: 25px;
+    }
+
+    .anime-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .add-anime-form {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .add-anime-form input[type="text"] {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .add-anime-form button {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+    .sort-filter-controls {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .sort-filter-controls select,
+    .sort-filter-controls button {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    .data-management {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .data-management button,
+    .data-management .import-label {
+        width: auto;
+        min-width: 220px;
+        justify-content: center;
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+
+    /* Styles for external search container on mobile */
+    .search-external-container {
+        flex-wrap: nowrap; /* Ensure they stay on one line */
+        gap: 5px; /* Reduce gap on smaller screens */
+    }
+
+    #externalAnimeSearchInput {
+        flex-grow: 1;
+        min-width: 100px; /* Ensure it doesn't become too small */
+        font-size: 0.9rem; /* Smaller font */
+        padding: 8px 10px; /* Smaller padding */
+    }
+
+    #externalSearchBtn {
+        flex-shrink: 0; /* Prevent button from shrinking too much */
+        padding: 0 10px; /* Smaller padding */
+        font-size: 0.9rem; /* Smaller font */
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        margin: 10px 0;
+    }
+
+    .asset-icon {
+        width: 50px;
+        top: 8px;
+    }
+
+    .anime-list ul {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .anime-section {
+        padding: 15px 10px;
+        margin-bottom: 20px;
+    }
+
+    .anime-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .external-search-results {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .modal-content {
+        margin: 2% auto;
+        padding: 20px 15px;
+        width: 95%;
+    }
+
+    #modal-details-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #modal-anime-image {
+        width: 100%;
+        max-width: 200px;
+        align-self: center;
+    }
+
+    #modal-anime-title {
+        font-size: 1.5rem;
+    }
+
+    .header-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-container {
+        max-width: none;
+    }
+
+    .navigation-menu {
+        width: 100%;
+        left: -100%;
+    }
+}
+
+/* ==========================================================================
+   13. MENU HAMBURGER ET SUPERPOSITION
+   ========================================================================== */
+
+.nav-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+}
+
+@media (max-width: 768px) {
+    .nav-toggle:checked ~ .nav-overlay {
+        display: block;
+    }
+}
+
+.nav-toggle {
+    display: none;
+}
+
+.nav-toggle-label {
+    display: none; /* Caché par défaut, affiché sur mobile */
+    width: 30px;
+    height: 25px;
+    position: relative;
+    cursor: pointer;
+    z-index: 101;
+}
+
+@media (max-width: 768px) {
+    .nav-toggle-label {
+        display: block; /* Afficher en mobile */
+        order: 1;
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 110;
+        width: 30px;
+        height: 25px;
+    }
+    
+    header h1 {
+        padding-top: 30px; /* Ajouté */
+    }
+    
+    /* ... conservez le reste du code existant ... */
+}
+@media (max-width: 768px) {
+    .navigation {
+        /* Assure que tous les éléments sont visibles */
+        display: flex !important;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .navigation li {
+        /* EmpÃƒÂªche le débordement */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .nav-button {
+        /* Style cohérent avec les autres liens */
+        background: none !important;
+        text-align: left !important;
+        padding: 15px 20px !important;
+    }
+}
+
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    display: block;
+    background: white;
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+    position: absolute;
+    left: 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-toggle-label span::before {
+    content: '';
+    top: -8px;
+}
+
+.nav-toggle-label span::after {
+    content: '';
+    top: 8px;
+}
+
+.nav-toggle:checked + .nav-toggle-label span {
+    background: transparent;
+}
+
+.nav-toggle:checked + .nav-toggle-label span::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.nav-toggle:checked + .nav-toggle-label span::after {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+/* ==========================================================================
+   14. MODALE
+   ========================================================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    width: 90%;
+    max-width: 700px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    position: relative;
+    animation: slideIn 0.4s;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal-content.large-modal {
+    max-width: 1000px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+#modal-details-content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+#modal-anime-image {
+    width: 200px;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+#modal-anime-info {
+    flex-grow: 1;
+}
+
+#modal-anime-title {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+#modal-anime-info p {
+    margin-bottom: 8px;
+}
+
+#modal-anime-info strong {
+    color: var(--text-color);
+}
+
+#modal-loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 50px auto;
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   15. COMPOSANTS DIVERS
+   ========================================================================== */
+
+#backToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#backToTopBtn:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-3px);
+}
+
+.data-management {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.data-management button,
+.data-management .import-label {
+    padding: 10px 15px;
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.data-management button:hover,
+.data-management .import-label:hover {
+    background-color: #3a5f95;
+}
+
+/* ==========================================================================
+   16. THÃƒË†ME CLAIR
+   ========================================================================== */
+
+body.light-theme {
+    --background-color: #f0f2f5;
+    --text-color: #333;
+    --card-bg: #ffffff;
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme header {
+    background: linear-gradient(135deg, #ffffff, #eef2f7);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme header h1 {
+    color: var(--primary-color);
+}
+
+body.light-theme .navigation a {
+    color: #555;
+}
+
+body.light-theme .navigation a:hover {
+    color: var(--primary-color);
+}
+
+body.light-theme #searchAnime {
+    background-color: #e9ecef;
+    color: #333;
+}
+
+body.light-theme .anime-section {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .anime-section h2 {
+    color: #333;
+}
+
+body.light-theme .genre-description {
+    color: #666;
+}
+
+body.light-theme .anime-list li {
+    background-color: #f8f9fa;
+}
+
+body.light-theme .anime-list li:hover {
+    background-color: #e9ecef;
+}
+
+body.light-theme .anime-name {
+    color: #333;
+}
+
+body.light-theme .anime-name:hover {
+    color: var(--primary-color);
+}
+
+body.light-theme #newAnimeInput {
+    background-color: #e9ecef;
+    color: #333;
+}
+
+body.light-theme footer {
+    color: #666;
+}
+
+body.light-theme .theme-switcher button {
+    border-color: #333;
+    color: #333;
+}
+
+body.light-theme .theme-switcher button:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+body.light-theme .modal-content {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   17. NOTATION PAR Ãƒâ€°TOILES
+   ========================================================================== */
+
+.rating {
+    display: inline-block;
+    unicode-bidi: bidi-override;
+    direction: rtl;
+    font-size: 1.5rem;
+    color: #ccc;
+    margin-left: 10px;
+}
+
+.rating > input {
+    display: none;
+}
+
+.rating > label {
+    float: right;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.rating > label:before {
+    content: '\2605';
+}
+
+.rating > input:checked ~ label,
+.rating > label:hover,
+.rating > label:hover ~ label {
+    color: gold;
+}
+
+.rating > input:checked + label:hover,
+.rating > input:checked ~ label.hover,
+.rating > label:hover ~ input:checked ~ label {
+    color: gold;
+}
+
+/* ==========================================================================
+   18. TRI ET FILTRES
+   ========================================================================== */
+
+.sort-filter-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.sort-filter-controls select,
+.sort-filter-controls button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sort-filter-controls button:hover,
+.sort-filter-controls select:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sort-filter-controls button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   19. LOADER
+   ========================================================================== */
+
+.loader-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+}
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+}
+
+/* ==========================================================================
+   20. SÃƒâ€°LECTEUR DE LANGUE
+   ========================================================================== */
+
+.language-selector {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 0 10px;
+    border-radius: 20px;
+}
+
+.language-selector i {
+    margin-right: 8px;
+    color: var(--text-color);
+}
+
+.language-selector select {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    padding: 8px 5px;
+    outline: none;
+}
+
+.language-selector select option {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+body.light-theme .language-selector {
+    background-color: #e9ecef;
+}
+
+body.light-theme .language-selector i,
+body.light-theme .language-selector select {
+    color: #333;
+}
+
+body.light-theme .language-selector select option {
+    background-color: #fff;
+    color: #333;
+}
+
+/* ==========================================================================
+   21. RECHERCHE AMÃƒâ€°LIORÃƒâ€°E
+   ========================================================================== */
+
+.search-container {
+    position: relative;
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 10px;
+}
+
+.anime-section.no-match {
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+#no-results-message {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* ==========================================================================
+   22. NOTIFICATIONS (TOASTS)
+   ========================================================================== */
+
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border-left: 5px solid;
+    animation: toast-slide-in 0.5s forwards;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    max-width: 400px;
+    width: 90%;
+    pointer-events: auto;
+    word-break: break-word;
+}
+
+.toast.hide {
+    transform: translateX(120%);
+    opacity: 0;
+}
+
+@keyframes toast-slide-in {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast.success { border-color: var(--tertiary-color); }
+.toast.error { border-color: var(--primary-color); }
+.toast.warning { border-color: var(--watchlater-color); }
+.toast.info { border-color: var(--secondary-color); }
+.toast.confirm { border-color: #6c757d; }
+
+.toast i {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.toast.success i { color: var(--tertiary-color); }
+.toast.error i { color: var(--primary-color); }
+.toast.warning i { color: var(--watchlater-color); }
+.toast.info i { color: var(--secondary-color); }
+.toast.confirm i { color: #6c757d; }
+
+.toast p {
+    margin: 0;
+    flex-grow: 1;
+}
+
+.toast-close {
+    margin-left: auto;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #aaa;
+    padding: 0 5px;
+    flex-shrink: 0;
+    line-height: 1;
+    height: 24px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.toast-close:hover {
+    background-color: rgba(0,0,0,0.1);
+}
+
+.toast-buttons {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.toast-buttons button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.toast-buttons button.cancel {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid #6c757d;
+}
+
+@media (max-width: 480px) {
+    #toast-container {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        align-items: center;
+    }
+    .toast {
+        width: 95%;
+        padding: 12px 15px;
+    }
+}
+
+/* ==========================================================================
+   23. SECTIONS DIVERSES (RESSOURCES, ERREURS)
+   ========================================================================== */
+
+.resource-section {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.error-container {
+    background-color: rgba(220, 53, 69, 0.1);
+    border-radius: 10px;
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.error-container h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.error-container h2 i {
+    font-size: 2rem;
+}
+
+.error-message {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.error-details {
+    background-color: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+    text-align: left;
+    margin-bottom: 25px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.retry-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.retry-button:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   24. OPTIMISATIONS DE PERFORMANCE
+   ========================================================================== */
+
+.lazy-image {
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.lazy-image[src]:not([src=""]):not([src*="data:image/svg"]) {
+    opacity: 1;
+}
+
+.external-anime-card {
+    contain: layout style paint;
+}
+
+.anime-list li:hover {
+    transform: translateX(5px);
+    will-change: transform;
+}
+
+.external-anime-card:hover {
+    transform: translateY(-5px);
+    will-change: transform;
+}
+
+.navigation a,
+.main-nav-btn {
+    will-change: transform, background-color;
+}
+
+.navigation a:hover,
+.main-nav-btn:hover {
+    will-change: auto;
+}
+
+.navigation-menu {
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   25. RECHERCHE EXTERNE
+   ========================================================================== */
+
+.search-external-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#externalAnimeSearchInput {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-color);
+    font-size: 1rem;
+    outline: none;
+}
+
+#externalSearchBtn {
+    background-color: var(--secondary-color);
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#externalSearchBtn:hover {
+    background-color: #3a5f95;
+}
+
+.external-search-results {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.anime-result-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.anime-result-card h3 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.anime-result-card img {
+    max-width: 150px;
+    border-radius: 6px;
+    align-self: center;
+}
+
+.add-to-watchlater-btn {
+    background-color: var(--tertiary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background-color 0.3s;
+}
+
+.add-to-watchlater-btn:hover {
+    background-color: #4a9d4a;
+}
+
+.loading-message,
+.no-results-message,
+.error-message {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    color: #aaa;
+}
+
+.error-message {
+    color: var(--primary-color);
+}
+
+.external-anime-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.external-anime-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.external-anime-card .card-image-container {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.external-anime-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.external-anime-card:hover img {
+    transform: scale(1.05);
+}
+
+.external-anime-card .card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.external-anime-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.external-anime-card .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-top: auto;
+}
+
+.card-meta .score {
+    display: flex;
+    align-items: center;
+}
+
+.card-meta .score i {
+    color: gold;
+    margin-right: 5px;
+}
+
+.source-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.badge-jikan { background-color: #2e51a2; }
+.badge-anilist { background-color: #3db4f2; }
+
+.add-external-btn {
+    background-color: var(--tertiary-color);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.add-external-btn:hover {
+    background-color: #4a9d4a;
+}
+
+.add-external-btn:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   26. SKELETON LOADER
+   ========================================================================== */
+
+.drag-toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.drag-toggle-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.skeleton-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.skeleton-image {
+    width: 100%;
+    height: 250px;
+    background-color: rgba(255, 255, 255, 0.1);
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-content {
+    padding: 15px;
+}
+
+.skeleton-title {
+    width: 80%;
+    height: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.skeleton-meta {
+    width: 50%;
+    height: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { background-color: rgba(255, 255, 255, 0.1); }
+    50% { background-color: rgba(255, 255, 255, 0.15); }
+    100% { background-color: rgba(255, 255, 255, 0.1); }
+}
+/* ==========================================================================
+   GESTION DES GENRES PERSONNALISÃƒâ€°S
+   ========================================================================== */
+
+.custom-genres-section {
+    background: linear-gradient(135deg, #2a2a40, #222235);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px 0;
+    border: 2px solid var(--border-color);
+}
+
+.custom-genre-manager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.add-genre-form {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.add-genre-form h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-color);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-color);
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(255, 94, 94, 0.2);
+}
+
+.icon-input-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.icon-input-container input {
+    flex-grow: 1;
+}
+
+.icon-preview {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.color-input-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.color-input-container input[type="color"] {
+    width: 50px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.color-input-container input[type="text"] {
+    flex-grow: 1;
+    font-family: monospace;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--primary-color), #ff8c00);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 94, 94, 0.3);
+}
+
+.custom-genres-list {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.custom-genres-list h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.custom-genre-card {
+    background: linear-gradient(135deg, var(--card-bg), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.custom-genre-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.custom-genre-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--genre-color, var(--primary-color));
+}
+
+.genre-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.genre-card-icon {
+    font-size: 1.8rem;
+    color: var(--genre-color, var(--primary-color));
+}
+
+.genre-card-name {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.genre-card-description {
+    color: #aaa;
+    margin-bottom: 15px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.genre-card-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #bbb;
+}
+
+.genre-card-stats span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.genre-card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.genre-action-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.view-genre-btn {
+    background: rgba(46, 204, 113, 0.8);
+    color: white;
+}
+
+.view-genre-btn:hover {
+    background: rgba(46, 204, 113, 1);
+}
+
+.edit-genre-btn {
+    background: rgba(52, 152, 219, 0.8);
+    color: white;
+}
+
+.edit-genre-btn:hover {
+    background: rgba(52, 152, 219, 1);
+}
+
+.delete-genre-btn {
+    background: rgba(220, 53, 69, 0.8);
+    color: white;
+}
+
+.delete-genre-btn:hover {
+    background: rgba(220, 53, 69, 1);
+}
+
+.empty-genres-message {
+    text-align: center;
+    padding: 40px 20px;
+    color: #888;
+    grid-column: 1 / -1;
+}
+
+.empty-genres-message p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.data-management-advanced {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.data-management-advanced h3 {
+    color: var(--text-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.management-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.export-btn, .import-btn {
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.export-btn:hover, .import-btn:hover {
+    background: #3a5f95;
+    transform: translateY(-2px);
+}
+
+/* Responsive pour les genres personnalisÃ©s */
+@media (max-width: 768px) {
+    .custom-genre-manager {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .genres-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .management-buttons {
+        flex-direction: column;
+    }
+    
+    .export-btn, .import-btn {
+        justify-content: center;
+    }
+}
+
+/* Custom genre anime sections styling */
+.custom-genre-section {
+    background: linear-gradient(135deg, var(--genre-color, var(--card-bg)), rgba(0, 0, 0, 0.1));
+    border-left: 4px solid var(--genre-color, var(--primary-color));
+}
+
+.custom-genre-section h2::after {
+    background-color: var(--genre-color, var(--primary-color));
+}
+
+/* Genre selector for external anime cards */
+.genre-selector {
+    margin-bottom: 10px;
+}
+
+.genre-selector label {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.genre-selector select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+/* Animation de surbrillance pour les nouvelles sections */
+@keyframes highlight {
+    0% { 
+        box-shadow: 0 0 20px rgba(255, 94, 94, 0.8);
+        transform: scale(1.02);
+    }
+    50% { 
+        box-shadow: 0 0 30px rgba(255, 94, 94, 0.6);
+    }
+    100% { 
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        transform: scale(1);
+    }
+}
+
+.genre-card-icon {
+    font-size: 24px;
+    color: var(--genre-color, var(--primary-color));
+    width: 30px;
+    text-align: center;
+}
+
+.genre-card-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.genre-card-description {
+    color: rgba(240, 240, 240, 0.8);
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.genre-card-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 13px;
+    color: rgba(240, 240, 240, 0.7);
+}
+
+.genre-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.genre-action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.edit-genre-btn {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.delete-genre-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.genre-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.data-management-advanced {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-top: 20px;
+}
+
+.data-management-advanced h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.management-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.export-btn,
+.import-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--background-color);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.export-btn:hover,
+.import-btn:hover {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 94, 94, 0.3);
+}
+
+.empty-genres-message {
+    text-align: center;
+    color: rgba(240, 240, 240, 0.6);
+    font-style: italic;
+    padding: 40px 20px;
+}
+
+/* Responsivité pour les genres personnalisés */
+@media (max-width: 768px) {
+    .custom-genre-manager {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .genres-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .management-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .color-input-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .icon-input-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .icon-preview {
+        align-self: center;
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "My Anime Sanctuary",
+  "short_name": "Anime Sanctuary",
+  "description": "Une application web responsive pour gérer et noter vos animes préférés.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "icons": [
+    {
+      "src": "asset/fav-ico.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "asset/fav-ico.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

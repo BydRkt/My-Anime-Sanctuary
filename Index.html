@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>My Anime Sanctuary</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Une application web responsive pour gérer et noter vos animes préférés. Optimisée pour mobile avec navigation adaptative et animations fluides.">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="keywords" content="anime, liste, mobile, responsive, gestion, notes">
+    
+    <!-- Préchargement des ressources critiques -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://api.jikan.moe">
+    <link rel="preconnect" href="https://graphql.anilist.co">
+    
+    <!-- Chargement asynchrone des polices pour améliorer les performances -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    <!-- Styles optimisés -->
+    <link rel="shortcut icon" href="asset/fav-ico.png" type="image/x-icon">
+    <link rel="stylesheet" href="Style.css">
+    
+    <!-- PWA et métadonnées -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Performance hints -->
+    <link rel="dns-prefetch" href="//api.mymemory.translated.net">
+    
+    <!-- Structured data pour le SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Ma Liste d'Anime V3.0",
+        "description": "Application web responsive pour gérer vos animes préférés",
+        "applicationCategory": "Entertainment",
+        "operatingSystem": "Any",
+        "browserRequirements": "HTML5, CSS3, JavaScript"
+    }
+    </script>
+</head>
+<body>
+    <header>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir/fermer le menu de navigation">
+            <span></span>
+        </label>
+        <div class="nav-overlay" aria-hidden="true"></div>
+
+        <h1>
+            <img src="asset/Icon.png" alt="Icône Ma Liste d'Anime" class="asset-icon" width="100" height="100" loading="lazy"> 
+            My Anime Sanctuary
+        </h1>
+        
+        <div class="header-controls">
+            <div class="search-container">
+                <label for="searchAnime" class="sr-only">Rechercher un anime</label>
+                <input type="text" id="searchAnime" placeholder="Rechercher un anime..." autocomplete="off" aria-describedby="search-help">
+                <button id="clearSearchBtn" class="clear-search-btn" aria-label="Effacer la recherche" style="display: none;"><i class="fas fa-times"></i></button>
+                <button id="searchBtn" aria-label="Lancer la recherche"><i class="fas fa-search"></i></button>
+                <div id="search-help" class="sr-only">Tapez au moins 3 caractères pour rechercher</div>
+            </div>
+            
+            <div class="language-selector">
+                <i class="fas fa-globe" aria-hidden="true"></i>
+                <label for="languageSelector" class="sr-only">Choisir la langue de recherche</label>
+                <select id="languageSelector" aria-label="Sélectionner la source de données et la langue">
+                    <option value="anilist-fr">AniList (Français)</option>
+                    <option value="anilist-en">AniList (English)</option>
+                    <option value="jikan-fr">Jikan (Français)</option>
+                    <option value="jikan-en">Jikan (English)</option>
+                </select>
+            </div>
+            
+            <div class="theme-switcher">
+                <button id="themeToggleBtn" aria-label="Basculer entre thème sombre et clair" aria-pressed="false">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
+            </div>
+            
+            <div class="drag-toggle-container">
+                <label for="dragToggle" class="drag-toggle-label">Tri</label>
+                <label class="switch">
+                  <input type="checkbox" id="dragToggle" checked>
+                  <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+
+        <nav class="navigation-menu" aria-label="Navigation principale">
+            <ul class="navigation">
+                <li><a href="#shonen">Shonen</a></li>
+                <li><a href="#romance">Romance</a></li>
+                <li><a href="#isekai">Isekai</a></li>
+                <li><a href="#detective">Détective</a></li>
+                <li><a href="#music">Musique</a></li>
+                <li><a href="#sports">Sports</a></li>
+                <li><a href="#slice-life">Slice of Life</a></li>
+                <li><a href="#watchlater">À Regarder</a></li>
+                <li><a href="#" id="nav-custom-genres-link">Genres Personnalisés</a></li>
+                <li><a href="#resource">Ressource</a></li>
+                <li><a href="Actualité/AnimeProject.html" class="nav-button">Actualité</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Bouton pour ouvrir la gestion des genres personnalisés -->
+    <div class="custom-genres-trigger">
+        <button id="openCustomGenresBtn" class="custom-genres-btn" aria-label="Gérer les genres personnalisés">
+            <i class="fas fa-tags" aria-hidden="true"></i> Gérer les Genres Personnalisés
+        </button>
+    </div>
+    
+    <main role="main">
+        <section id="watchlater" class="anime-section">
+            <h2><i class="fas fa-clock" aria-hidden="true"></i> À Regarder Plus Tard</h2>
+            <div class="anime-list">
+                <ul class="sortable-list" id="watchlater-list" aria-label="Liste des animes à regarder"></ul>
+            </div>
+        </section>
+        
+        <!-- Sections d'anime générées dynamiquement par JavaScript -->
+    </main>
+
+    <section id="resource" class="anime-section resource-section">
+        <h2><i class="fas fa-globe" aria-hidden="true"></i> Recherche d'Anime Externe</h2>
+        <div class="search-external-container">
+            <label for="externalAnimeSearchInput" class="sr-only">Rechercher des animes en ligne</label>
+            <input type="text" id="externalAnimeSearchInput" placeholder="Rechercher un anime (Jikan/AniList)..." autocomplete="off">
+            <button id="externalSearchBtn" aria-label="Rechercher des animes en ligne">
+                <i class="fas fa-search" aria-hidden="true"></i> Rechercher
+            </button>
+        </div>
+        <div id="externalSearchResults" class="external-search-results" aria-live="polite" aria-label="Résultats de recherche externe">
+            <div id="externalSearchLoader" class="loader-container" style="display: none;">
+                <div class="loader"></div>
+                <p>Chargement des résultats...</p>
+            </div>
+            <div id="externalSearchError" class="error-container" style="display: none;">
+                <h2><i class="fas fa-exclamation-triangle"></i> Erreur de recherche</h2>
+                <p class="error-message">Une erreur est survenue lors de la récupération des animes. Veuillez réessayer plus tard.</p>
+            </div>
+            <div id="noResultsMessage" class="no-results-message" style="display: none;">
+                <p>Aucun résultat trouvé pour votre recherche.</p>
+            </div>
+            <!-- Les résultats de la recherche externe seront affichés ici -->
+        </div>
+    </section>
+
+    <div class="data-management">
+        <button id="exportBtn" aria-label="Exporter votre liste d'animes">
+            <i class="fas fa-file-export" aria-hidden="true"></i> Exporter la liste
+        </button>
+        <label for="importFile" class="import-label" tabindex="0" role="button" aria-label="Importer une liste d'animes">
+            <i class="fas fa-file-import" aria-hidden="true"></i> Importer la liste
+        </label>
+        <input type="file" id="importFile" accept=".json" style="display: none;" aria-label="Fichier JSON à importer">
+    </div>
+
+    <footer role="contentinfo">
+        <p>&copy; 2025 - My Anime Sanctuary</p>
+    </footer>
+
+    <!-- Modale pour les détails de l'anime -->
+    <div id="anime-modal" class="modal" role="dialog" aria-labelledby="modal-anime-title" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-btn" aria-label="Fermer la modale">&times;</button>
+            <div id="modal-loader" class="loader" aria-label="Chargement des détails"></div>
+            <div id="modal-details-content">
+                <h2 id="modal-anime-title"></h2>
+                <img id="modal-anime-image" src="" alt="" loading="lazy">
+                <div id="modal-anime-info">
+                    <p><strong>Synopsis:</strong></p>
+                    <p id="modal-anime-synopsis"></p>
+                    <p><strong>Score:</strong> <span id="modal-anime-score"></span></p>
+                    <p><strong>Épisodes:</strong> <span id="modal-anime-episodes"></span></p>
+                    <p><strong>Genres:</strong> <span id="modal-anime-genres"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale pour la gestion des genres personnalisés -->
+    <div id="custom-genres-modal" class="modal" role="dialog" aria-labelledby="custom-genres-modal-title" aria-hidden="true">
+        <div class="modal-content large-modal">
+            <button class="close-btn" aria-label="Fermer la modale">&times;</button>
+            <div class="modal-header">
+                <h2 id="custom-genres-modal-title"><i class="fas fa-tags" aria-hidden="true"></i> Gestion des Genres Personnalisés</h2>
+            </div>
+            <div class="modal-body">
+                <div class="custom-genre-manager">
+                    <div class="add-genre-form">
+                        <h3>Créer un nouveau genre</h3>
+                        <div class="form-group">
+                            <label for="genreName">Nom du genre *</label>
+                            <input type="text" id="genreName" placeholder="Ex: Mecha, Horreur, Comédie..." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="genreDescription">Description</label>
+                            <textarea id="genreDescription" placeholder="Décrivez ce genre d'anime..." rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="genreIcon">Icône FontAwesome</label>
+                            <div class="icon-input-container">
+                                <input type="text" id="genreIcon" placeholder="Ex: fas fa-robot, fas fa-mask..." value="fas fa-star">
+                                <div class="icon-preview">
+                                    <i class="fas fa-star" id="iconPreview"></i>
+                                </div>
+                            </div>
+                            <small>Utilisez les classes FontAwesome. <a href="https://fontawesome.com/icons" target="_blank">Voir les icônes disponibles</a></small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="genreColor">Couleur du thème</label>
+                            <div class="color-input-container">
+                                <input type="color" id="genreColor" value="#ff5e5e">
+                                <input type="text" id="genreColorText" value="#ff5e5e" placeholder="#hexcolor">
+                            </div>
+                        </div>
+                        
+                        <button id="createGenreBtn" class="primary-btn">
+                            <i class="fas fa-plus"></i> Créer le Genre
+                        </button>
+                    </div>
+                    
+                    <div class="custom-genres-list">
+                        <h3>Genres Personnalisés</h3>
+                        <div id="customGenresList" class="genres-grid">
+                            <!-- Les genres personnalisés seront affichés ici -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="data-management-advanced">
+                    <h3>Gestion Avancée des Données</h3>
+                    <div class="management-buttons">
+                        <button id="exportCompleteBtn" class="export-btn">
+                            <i class="fas fa-download"></i> Export Complet (Genres + Animes)
+                        </button>
+                        <button id="exportGenresOnlyBtn" class="export-btn">
+                            <i class="fas fa-tags"></i> Export Genres Seulement
+                        </button>
+                        <label for="importCompleteFile" class="import-btn">
+                            <i class="fas fa-upload"></i> Import Complet
+                            <input type="file" id="importCompleteFile" accept=".json" style="display: none;">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" aria-live="polite"></div>
+
+    <button id="backToTopBtn" title="Retour en haut" aria-label="Retour en haut de la page">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+    
+    <!-- Scripts optimisés -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js" defer></script>
+    <script type="module" src="main.js" defer></script>
+    <script src="sw.js" defer></script>
+    <!-- Service Worker pour la mise en cache -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => console.log('SW registered successfully'))
+                    .catch(registrationError => console.log('SW registration failed', registrationError));
+            });
+        }
+    </script>
+</body>
+</html>
